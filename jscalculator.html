@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Calculator</title>
+    <link rel="stylesheet" href="jscalculator.css">
+</head>
+<body>
+
+<div class="container">
+    <input type="text" id="result-box" value="0" readonly>
+
+    <div class="buttons">
+        <button>AC</button>
+        <button>DEL</button>
+        <button>%</button>
+        <button>/</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>*</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>-</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>+</button>
+
+        <button>0</button>
+        <button>.</button>
+        <button class="equal">=</button>
+    </div>
+</div>
+<script>
+
+   const resultBox = document.getElementById('result-box');
+const buttons = document.querySelectorAll('.buttons button');
+
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        const value = button.textContent;
+
+        if (value === 'AC') {
+            resultBox.value = '0';
+        } else if (value === 'DEL') {
+            resultBox.value = resultBox.value.slice(0, -1) || '0';
+        } else if (value === '=') {
+            try {
+                resultBox.value = eval(resultBox.value);
+            } catch {
+                resultBox.value = 'Error';
+            }
+        } else {
+            // Append number or operator
+            if (resultBox.value === '0' || resultBox.value === 'Error') {
+                resultBox.value = value;
+            } else {
+                resultBox.value += value;
+            }
+        }
+    });
+});
+
+
+</script>
+
+</body>
+</html>
